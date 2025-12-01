@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viral Content Analyzer - Instagram & TikTok</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">&#9889;</span>
+          <h1>Viral Content Analyzer</h1>
+        </div>
+        <p class="tagline">Pega URLs de videos virales, analiza patrones y genera guiones ganadores</p>
+        <button class="theme-toggle" id="themeToggle" title="Toggle dark/light mode">
+          <span class="theme-icon">&#9790;</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Input Form -->
+      <section class="input-section" id="inputSection">
+        <div class="card input-card" style="max-width: 600px;">
+          <h2>Analizar Videos</h2>
+          <form id="analyzeForm">
+            <div class="form-group">
+              <label for="videoUrls">URLs de Videos (una por linea)</label>
+              <textarea
+                id="videoUrls"
+                name="videoUrls"
+                rows="8"
+                placeholder="https://www.tiktok.com/@usuario/video/123456789
+https://www.instagram.com/reel/ABC123/
+https://www.tiktok.com/@otro/video/987654321"
+                required
+                style="width: 100%; padding: 0.875rem 1rem; font-size: 1rem; border: 2px solid var(--border-color); border-radius: 10px; background: var(--bg-secondary); color: var(--text-primary); font-family: inherit; resize: vertical;"
+              ></textarea>
+              <span class="input-hint">Pega entre 3 y 10 URLs de videos de TikTok o Instagram Reels</span>
+            </div>
+            <div class="form-group">
+              <label for="creatorName">Nombre del creador o nicho (opcional)</label>
+              <input
+                type="text"
+                id="creatorName"
+                name="creatorName"
+                placeholder="@usuario o nombre del nicho"
+                autocomplete="off"
+              >
+              <span class="input-hint">Para personalizar los guiones generados</span>
+            </div>
+
+            <!-- Customization Options -->
+            <div class="customization-section">
+              <h3 style="margin-bottom: 1rem; font-size: 1.1rem;">Personalizar Guiones</h3>
+
+              <div class="options-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <!-- Tone -->
+                <div class="form-group">
+                  <label for="tone">Tono del contenido</label>
+                  <select id="tone" name="tone" style="width: 100%; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); font-size: 0.95rem;">
+                    <option value="energetico">Energetico y motivador</option>
+                    <option value="casual">Casual y cercano</option>
+                    <option value="profesional">Profesional y serio</option>
+                    <option value="educativo">Educativo y didactico</option>
+                    <option value="humor">Con humor y entretenido</option>
+                    <option value="controversial">Controversial y provocador</option>
+                    <option value="inspirador">Inspirador y emotivo</option>
+                  </select>
+                </div>
+
+                <!-- Hook Style -->
+                <div class="form-group">
+                  <label for="hookStyle">Estilo de hook</label>
+                  <select id="hookStyle" name="hookStyle" style="width: 100%; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); font-size: 0.95rem;">
+                    <option value="pregunta">Pregunta intrigante</option>
+                    <option value="dato">Dato impactante</option>
+                    <option value="historia">Inicio de historia</option>
+                    <option value="controversia">Afirmacion controversial</option>
+                    <option value="secreto">Revelar un secreto</option>
+                    <option value="error">Error comun que cometen</option>
+                    <option value="transformacion">Antes/Despues</option>
+                    <option value="urgencia">Urgencia o escasez</option>
+                  </select>
+                </div>
+
+                <!-- Script Length -->
+                <div class="form-group">
+                  <label for="scriptLength">Duracion del guion</label>
+                  <select id="scriptLength" name="scriptLength" style="width: 100%; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); font-size: 0.95rem;">
+                    <option value="corto">Corto (15-30 seg)</option>
+                    <option value="medio" selected>Medio (30-60 seg)</option>
+                    <option value="largo">Largo (60-90 seg)</option>
+                    <option value="extendido">Extendido (90+ seg)</option>
+                  </select>
+                </div>
+
+                <!-- Number of Scripts -->
+                <div class="form-group">
+                  <label for="numScripts">Cantidad de guiones</label>
+                  <select id="numScripts" name="numScripts" style="width: 100%; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); font-size: 0.95rem;">
+                    <option value="3">3 guiones</option>
+                    <option value="5" selected>5 guiones</option>
+                    <option value="7">7 guiones</option>
+                    <option value="10">10 guiones</option>
+                  </select>
+                </div>
+
+                <!-- CTA Type -->
+                <div class="form-group">
+                  <label for="ctaType">Tipo de CTA preferido</label>
+                  <select id="ctaType" name="ctaType" style="width: 100%; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); font-size: 0.95rem;">
+                    <option value="seguir">Seguir la cuenta</option>
+                    <option value="guardar">Guardar el video</option>
+                    <option value="compartir">Compartir con amigos</option>
+                    <option value="comentar">Dejar comentario</option>
+                    <option value="link">Visitar link en bio</option>
+                    <option value="mixto" selected>Mixto (variado)</option>
+                  </select>
+                </div>
+
+                <!-- Target Audience -->
+                <div class="form-group">
+                  <label for="targetAudience">Audiencia objetivo</label>
+                  <select id="targetAudience" name="targetAudience" style="width: 100%; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); font-size: 0.95rem;">
+                    <option value="general" selected>General</option>
+                    <option value="jovenes">Jovenes (18-25)</option>
+                    <option value="adultos">Adultos (25-40)</option>
+                    <option value="profesionales">Profesionales</option>
+                    <option value="emprendedores">Emprendedores</option>
+                    <option value="estudiantes">Estudiantes</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Additional Instructions -->
+              <div class="form-group" style="margin-top: 1rem;">
+                <label for="additionalInstructions">Instrucciones adicionales (opcional)</label>
+                <textarea
+                  id="additionalInstructions"
+                  name="additionalInstructions"
+                  rows="3"
+                  placeholder="Ej: Enfocate en tips de productividad, usa referencias a tendencias actuales, incluye datos estadisticos..."
+                  style="width: 100%; padding: 0.875rem 1rem; font-size: 0.95rem; border: 2px solid var(--border-color); border-radius: 10px; background: var(--bg-secondary); color: var(--text-primary); font-family: inherit; resize: vertical;"
+                ></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="analyzeBtn">
+              <span class="btn-text">Analizar y Generar Guiones</span>
+              <span class="btn-icon">&#8594;</span>
+            </button>
+          </form>
+          <div class="form-note">
+            <strong>Como obtener URLs:</strong><br>
+            TikTok: Abre el video > Compartir > Copiar enlace<br>
+            Instagram: Abre el Reel > Menu (...) > Copiar enlace
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress Section -->
+      <section class="progress-section hidden" id="progressSection">
+        <div class="card progress-card">
+          <h2>Analizando Videos</h2>
+          <div class="profile-info" id="profileInfo">
+            <span class="platform-badge" id="platformBadge">Videos</span>
+            <span class="username-display" id="usernameDisplay">Procesando...</span>
+          </div>
+
+          <div class="progress-container">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">
+              <span id="progressStep">Paso 0 de 5</span>
+              <span id="progressPercent">0%</span>
+            </div>
+          </div>
+
+          <div class="status-message" id="statusMessage">
+            <div class="spinner"></div>
+            <span id="statusText">Iniciando...</span>
+          </div>
+
+          <div class="time-estimate" id="timeEstimate">
+            Tiempo estimado restante: <span id="timeRemaining">calculando...</span>
+          </div>
+
+          <button class="btn btn-secondary" id="cancelBtn">Cancelar</button>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section class="results-section hidden" id="resultsSection">
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab active" data-tab="videos">Videos Analizados</button>
+          <button class="tab" data-tab="analysis">An&aacute;lisis Completo</button>
+          <button class="tab" data-tab="scripts">Guiones Generados</button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="tab-content active" id="videosTab">
+          <div class="card">
+            <div class="results-header">
+              <h3>Videos Analizados</h3>
+              <span class="video-count" id="videoCount">0 videos</span>
+            </div>
+            <div class="videos-grid" id="videosGrid">
+              <!-- Video cards will be inserted here -->
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="analysisTab">
+          <div class="card">
+            <h3>An&aacute;lisis de Patrones Virales</h3>
+            <div class="analysis-content" id="analysisContent">
+              <!-- Analysis content will be inserted here -->
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="scriptsTab">
+          <div class="card">
+            <div class="results-header">
+              <h3>Guiones Generados</h3>
+              <div class="scripts-actions">
+                <button class="btn btn-secondary btn-small" id="downloadJson">
+                  Descargar JSON
+                </button>
+                <button class="btn btn-secondary btn-small" id="downloadMd">
+                  Descargar Markdown
+                </button>
+              </div>
+            </div>
+            <div class="scripts-container" id="scriptsContainer">
+              <!-- Script cards will be inserted here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- New Analysis Button -->
+        <div class="new-analysis-container">
+          <button class="btn btn-primary" id="newAnalysisBtn">
+            Nuevo An&aacute;lisis
+          </button>
+        </div>
+      </section>
+
+      <!-- Error Section -->
+      <section class="error-section hidden" id="errorSection">
+        <div class="card error-card">
+          <div class="error-icon">&#9888;</div>
+          <h2>Error en el An&aacute;lisis</h2>
+          <p class="error-message" id="errorMessage">Ha ocurrido un error.</p>
+          <button class="btn btn-primary" id="retryBtn">Intentar de Nuevo</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Viral Content Analyzer &copy; 2024 | Powered by OpenAI GPT-4 & Whisper</p>
+      <p class="footer-note">Analiza videos p&uacute;blicos para aprender de patrones virales.</p>
+    </footer>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
