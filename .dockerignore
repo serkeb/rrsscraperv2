@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log
+.env
+.env.local
+backend/temp/*
+!backend/temp/.gitkeep
+backend/data/*
+!backend/data/.gitkeep
+.git
+.gitignore
+README.md
+Dockerfile
+.dockerignore
